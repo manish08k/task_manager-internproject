@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} Task{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+  <div class="form-card">
+    <div class="form-card-header">
+      <a href="{{ url_for('dashboard') }}" class="back-link">
+        <i class="fa fa-arrow-left"></i> Back to Dashboard
+      </a>
+      <h2>{{ action }} Task</h2>
+    </div>
+
+    <form method="POST" novalidate>
+      <div class="form-group">
+        <label for="title">Task Title <span class="required">*</span></label>
+        <input type="text" id="title" name="title"
+               value="{{ task.title if task else '' }}"
+               placeholder="What needs to be done?" required autofocus />
+      </div>
+
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description" rows="4"
+                  placeholder="Add details about this task…">{{ task.description if task else '' }}</textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            {% for s in ['Pending', 'In Progress', 'Done'] %}
+              <option value="{{ s }}" {% if task and task.status == s %}selected{% endif %}>{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority">
+            {% for p in ['High', 'Medium', 'Low'] %}
+              <option value="{{ p }}" {% if task and task.priority == p %}selected
+                                       {% elif not task and p == 'Medium' %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="due_date">Due Date</label>
+          <input type="date" id="due_date" name="due_date"
+                 value="{{ task.due_date.strftime('%Y-%m-%d') if task and task.due_date else '' }}" />
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-ghost">Cancel</a>
+        <button type="submit" class="btn btn-primary">
+          <i class="fa fa-{% if action == 'Create' %}plus{% else %}save{% endif %}"></i>
+          {{ action }} Task
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
